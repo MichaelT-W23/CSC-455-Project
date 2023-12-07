@@ -2,7 +2,9 @@
     require_once('../mysqli_config_project.php'); // Connect to the database
 
     #ADD QUERY HERE. THIS IS NOT A VALID QUERY FOR THIS PROJECT. Just for test purposes 
-    $query = 'SELECT Employee.FName, Employee.LName, Operates.TrackingNumber FROM Employee JOIN Operates ON Employee.EmployeeID = Operates.EmployeeID';
+    $query = 'SELECT Employee.FName, Employee.LName, Operates.TrackingNumber 
+              FROM Employee 
+              JOIN Operates ON Employee.EmployeeID = Operates.EmployeeID';
 
     $result = mysqli_query($dbc, $query);
 
@@ -31,6 +33,14 @@
 
     <h1>Employees and Operates</h1>
 
+    <p style="margin-left: 20px; font-size: 20px; text-align: left; font-weight: bold;">
+        <?php
+            $numRows = mysqli_num_rows($result);
+            $decrementedNumRows = $numRows - 1;
+            echo "* Showing Rows 0 - " . $decrementedNumRows . " (" . $numRows . " Total)";
+        ?>
+    </p>
+    
     <table>
         <tr>
             <th>FName</th>
@@ -46,7 +56,7 @@
         }
         ?>
     </table>
-
+    <p style="padding-bottom: 40px;"></p>
 </body>
 
 <style>
